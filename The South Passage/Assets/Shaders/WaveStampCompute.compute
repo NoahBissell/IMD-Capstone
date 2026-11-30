@@ -1,0 +1,54 @@
+// Each #kernel tells which function to compile; you can have many kernels
+#pragma kernel CSMain
+
+// Create a RenderTexture with enableRandomWrite flag and set it
+// with cs.SetTexture
+
+struct WaveStampData
+{
+    float2 position;
+    float angle;
+    float2 size;
+    int index;
+};
+
+float3 _CameraPosition;
+float _PlaneSize;
+
+int _NumWaves;
+int _NumStamps;
+RWTexture2D<float4> Result;
+
+StructuredBuffer<WaveStampData> _Stamps;
+
+Texture2DArray<float4> _StampTextures; 
+SamplerState sampler_StampTextures;
+
+
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    // TODO: insert actual code here!
+    
+    // Result[id.xy] = float4(id.x & id.y, (id.x & 15)/15.0, (id.y & 15)/15.0, 0.0);
+    if (id.x > 1024 || id.y > 1024) return;
+    float2 camOffset = _PlaneSize * id.xy - _PlaneSize * 0.5f;
+    float3 position = _CameraPosition + float3(camOffset.x, 0, camOffset.y);
+    float2 uvPos = id.xy / 1024;
+    for (int i = 0; i < _NumWaves; i++)
+    {
+        WaveStampData stamp = _Stamps[i];
+        float cosine = cos(stamp.angle);
+        float sine = sin(stamp.angle);
+        float2 offset = stamp.position - float2(position.x, position.z);
+        float2x2 rs = float2x2(cosine / stamp.size.x, sine, -sine, cosine / stamp.size.y);
+        float2 uv = mul(rs, offset);
+        if (uv.x < 0 || uv.y < 0 || uv.x > 1 || uv.y > 1) break;
+        
+        Result[id.xy] += _StampTextures.SampleLevel(sampler_StampTextures, float3(uv, stamp.index), 0);
+    }
+    Result[id.xy] = uvPos.xxyy;
+    // float2 uv = id.xy / float2(width, height);
+    // float4 sampledColor = _TexArray.SampleLevel(sampler_TexArray, float3(uv, sliceIndex), 0);
+    // Result[id.xy] = _Stamps.SampleLevel(sampler_StampTextures, float3())
+}

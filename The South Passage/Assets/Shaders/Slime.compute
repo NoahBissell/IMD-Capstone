@@ -1,0 +1,238 @@
+// Each #kernel tells which function to compile; you can have many kernels
+#pragma kernel Slime
+#pragma kernel FadeSlime
+
+
+
+// Create a RenderTexture with enableRandomWrite flag and set it
+// with cs.SetTexture
+RWTexture2D<float4> Result;
+RWTexture2D<float4> Process;
+uint width;
+uint height;
+float speed;
+float diffuseSpeed;
+float evaporateSpeed;
+float sampleDistance;
+float angleOffset;
+float invSimSize;
+float turnSpeed;
+float turnRandomness;
+float maxTurn;
+float halfThreshold;
+float fullThreshold;
+int sensorSize;
+#define PI 3.1415926535897932384626433832795f
+struct Agent
+{
+    float2 position;
+    float angle;
+};
+
+RWStructuredBuffer<Agent> Agents;
+uint numAgents;
+float deltaTime;
+float time;
+
+uint hash(uint state)
+{
+    state ^= 2747636419u;
+    state *= 2654435769u;
+    state ^= state >> 16;
+    state *= 2654435769u;
+    state ^= state >> 16;
+    state *= 2654435769u;
+    return state;
+}
+// 4794967295.0;
+float scaleHashTo01(uint hash)
+{
+    return saturate(hash / 3794967295.0);
+}
+float pseudoRandom(uint state)
+{
+    return saturate(hash(state) / 3794967295.0);
+}
+
+float Sense(Agent agent, float sensorAngle)
+{
+    float2 sensorDir = float2(cos(agent.angle + sensorAngle), sin(agent.angle + sensorAngle));
+    int2 sensorCenter = agent.position + sampleDistance * sensorDir;
+    float sum = 0;
+
+    for (int x = -sensorSize; x <= sensorSize; x++)
+    {
+        for (int y = -sensorSize; y <= sensorSize; y++)
+        {
+            int2 pos = int2(sensorCenter.x + x, sensorCenter.y + y);
+            if (pos.x > 0 && pos.y > 0 && pos.x < width && pos.y < height)
+            {
+                sum += Result[pos].x;
+            }
+        }
+    }
+
+    return sum;
+}
+
+[numthreads(64,1,1)]
+void Slime (uint3 id : SV_DispatchThreadID)
+{
+    // TODO: insert actual code here!
+    // if (id.x < 0 || id.x >= width || id.y < 0 || id.y >= height) {return;}
+    
+    // int pixelIndex = id.y * width + id.x;
+    // uint pseudoRandom = hash(pixelIndex + 100 * deltaTime);
+    // Result[id.xy] = pseudoRandom / 4794967295.0;
+    
+    // int agentIndex = id.y * width + id.x;
+    int agentIndex = id.x;
+    if (agentIndex >= numAgents)
+    {
+        return;
+    }
+    Agent agent = Agents[agentIndex];
+    uint random = hash(agent.position.y * width + agent.position.x + hash(id.x));
+
+    // float turnFactor = 0;
+    float sampleAngle = agent.angle - angleOffset;
+    // float4x4 samples = float4x4(0, 0, 0, 0,
+    //                             0, 0, 0, 0,
+    //                             0, 0, 0, 0,
+    //                             0, 0, 0, 0);
+    // for (int i = 0; i < 2; i++)
+    // {
+    //     float2 samplePos = agent.position + sampleDistance * float2(cos(sampleAngle), sin(sampleAngle));
+    //     float4 sample = Result[int2(samplePos.x, samplePos.y)];
+    //     // turnFactor -= i * sample.x * turnSpeed;
+    //     // int type = sample.x > fullThreshold ? 2 : sample.x > halfThreshold ? 1 : 0;
+    //     // samples[i] = sample;
+    //     sampleAngle += angleOffset;
+    // }
+    // bool fullR = samples[0] > fullThreshold;
+    // bool halfC = samples[1] > halfThreshold && samples[1] < fullThreshold;
+    // bool fullL = samples[2] > fullThreshold;
+    // float l = 1;//samples[2].x;
+    // float c = samples[1].x;
+    // float r = .5;//samples[0].x;
+
+    // float2 sensorLPos = agent.position + sampleDistance * float2(cos(agent.angle + angleOffset), sin(agent.angle + angleOffset));
+    // float2 sensorCPos = agent.position + sampleDistance * float2(cos(agent.angle), sin(agent.angle));
+    // float2 sensorRPos = agent.position + sampleDistance * float2(cos(agent.angle - angleOffset), sin(agent.angle - angleOffset));
+    //
+    // float4 l = Result[int2(sensorLPos.x, sensorLPos.y)];
+    // float4 c = Result[int2(sensorCPos.x, sensorCPos.y)];
+    // float4 r = Result[int2(sensorRPos.x, sensorRPos.y)];
+
+    float l = Sense(agent, angleOffset);
+    float c = Sense(agent, 0);
+    float r = Sense(agent, -angleOffset);
+    
+    if (c > l && c > r)
+    {
+        //
+    }
+    else if (c < l && c < r)
+    {
+        agent.angle += turnRandomness * (scaleHashTo01(random) * 2 - 1) * PI * deltaTime;
+    }
+    else if (l < r)
+    {
+        agent.angle -= maxTurn * PI * deltaTime;
+    }
+    else if (r < l)
+    {
+        agent.angle += maxTurn * PI * deltaTime;
+    }
+
+    // agent.angle += (min(turnFactor, maxTurn) + (scaleHashTo01(random) * 2 - 1) * turnRandomness * PI) * deltaTime;
+    float2 dir = float2(cos(agent.angle), sin(agent.angle));
+
+    agent.position += dir * speed * invSimSize * deltaTime;
+    if (agent.position.x >= width || agent.position.x < 0 || agent.position.y >= height || agent.position.y < 0)
+    {
+        float2 newPos;
+        newPos.x = max(0, min(width - 0.1f, agent.position.x));
+        newPos.y = max(0, min(height - 0.1f, agent.position.y));
+        
+        float2 outside = newPos - agent.position;
+        
+        agent.angle = 0;
+        
+        if(outside.x != 0)
+        {
+            agent.angle = (PI / 2 - sign(outside.x) * scaleHashTo01(random) * PI);
+        }
+        else if (outside.y != 0)
+        {
+            agent.angle = sign(outside.y) * scaleHashTo01(random) * PI;
+        }
+    }
+    
+    // if (agent.position.x > width - 1)
+    // {
+    //     agent.position.x = width - 1;
+    //     float random = pseudoRandom(agentIndex + 100 * time);
+    //     agent.angle = -3.14f / 2 - random * 3.14f;
+    // }
+    // else if (agent.position.x < 0)
+    // {
+    //     agent.position.x = 0;
+    //     float random = pseudoRandom(agentIndex + 100 * time);
+    //     agent.angle = -3.14f / 2 + random * 3.14f;
+    // }
+    // else if (agent.position.y > height - 1)
+    // {
+    //     agent.position.y = height - 1;
+    //     float random = pseudoRandom(agentIndex + 100 * time);
+    //     agent.angle = -random * 3.14f;
+    // }
+    // else if (agent.position.y < 0)
+    // {
+    //     agent.position.y = 0;
+    //     float random = pseudoRandom(agentIndex + 100 * time);
+    //     agent.angle = random * 3.14f;
+    // }
+
+    int2 texIdx = int2(int(agent.position.x), int(agent.position.y));
+    Result[texIdx] = float4(1, agent.angle / 6.28, agent.position.x / width, 1);
+    
+    Agents[agentIndex] = agent;
+}
+
+
+[numthreads(8,8,1)]
+void FadeSlime (uint3 id : SV_DispatchThreadID)
+{
+    // TODO: insert actual code here!
+    if (id.x < 0 || id.x >= width || id.y < 0 || id.y >= height) {return;}
+    
+    uint pixelIndex = id.y * width + id.x;
+    float4 originalValue = Result[id.xy];
+    float4 sum = 0;
+    for (int i = -1; i <= 1; i++)
+    {
+        for (int j = -1; j <= 1; j++)
+        {
+            int sampleX = id.x + i;
+            int sampleY = id.y + j;
+
+            if (sampleX >= 0 && sampleX < width && sampleY >= 0 && sampleY < height)
+            {
+                sum += Result[int2(sampleX, sampleY)];
+            }
+        }
+    }
+
+    float4 blurResult = sum / 9;
+
+    float4 diffusedValue = lerp(originalValue, blurResult, diffuseSpeed * deltaTime);
+    
+    float4 evaporatedValue = max(0, diffusedValue * exp(-evaporateSpeed * deltaTime));
+    // uint pseudoRandom = hash(pixelIndex + 100 * deltaTime);
+    Process[id.xy] = evaporatedValue;
+    // Process[id.xy] = scaleHashTo01(hash(pixelIndex));
+    //Process[id.xy] = Result[id.xy];
+    //Result[id.xy] = 1;
+}
+
