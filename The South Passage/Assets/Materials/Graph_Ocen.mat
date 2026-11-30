@@ -62,11 +62,11 @@ Material:
     - _WaveHeight: 4.79
     - _WaveLength: 64.03
     m_Colors:
-    - _NormalSpeed0: {r: -0.1, g: -0.1, b: 0, a: 0}
-    - _NormalSpeed1: {r: 0.3, g: 0.3, b: 0, a: 0}
+    - _NormalSpeed0: {r: 0, g: 0.1, b: 0, a: 0}
+    - _NormalSpeed1: {r: 0.1, g: -0.1, b: 0, a: 0}
     - _NormalSpeed2: {r: 0, g: 0.02, b: 0, a: 0}
-    - _NormalStrength: {r: 0.02, g: 0.03, b: 0, a: 0}
-    - _NormalTiling: {r: 0.1, g: 0.2, b: 0.03, a: 0}
+    - _NormalStrength: {r: 0.03, g: 0.06, b: 0, a: 0}
+    - _NormalTiling: {r: 0.08, g: 0.08, b: 0.01, a: 0}
     - _WaveDirection: {r: 1, g: 0, b: 0.5, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

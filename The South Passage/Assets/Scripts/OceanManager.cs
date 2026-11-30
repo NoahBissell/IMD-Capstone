@@ -1,4 +1,6 @@
 using System;
+using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 [ExecuteAlways]
@@ -39,10 +41,10 @@ public class OceanManager : MonoBehaviour
         
     }
 
-    // private void Awake()
-    // {
-    //     SetMaterialParameters();
-    // }
+    private void OnEnable()
+    {
+        SetMaterialParameters();
+    }
 
     private void SetMaterialParameters()
     {
