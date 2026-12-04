@@ -4,7 +4,7 @@ using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-// [ExecuteAlways]
+[ExecuteAlways]
 public class WaveStampManager : MonoBehaviour
 {
     private int _sumKernel;
@@ -12,8 +12,10 @@ public class WaveStampManager : MonoBehaviour
     public int stampWidth;
 
     public int width;
+    public float amplitude;
 
-    private List<WaveStamp> waves;
+    public List<OceanManager.GerstnerWave> gerstnerWaves;
+    private List<WaveStamp> waveStamps;
     public Texture2DArray stampTextures;
 
     // private RenderTexture rt;
@@ -21,9 +23,10 @@ public class WaveStampManager : MonoBehaviour
     public Material mat;
     
     private ComputeBuffer _stampBuffer;
+    private ComputeBuffer _waveBuffer;
 
-
-    private RTHandle rt;
+    // private RTHandle rt;
+    public RenderTexture target;
     // public RTHandle rt2;
     
 
@@ -40,21 +43,31 @@ public class WaveStampManager : MonoBehaviour
 
     private void OnEnable()
     {
+        // target = new RenderTexture(width, width, 0, RenderTextureFormat.ARGBFloat);
+        //
+        // target.enableRandomWrite = true;
+        // target.Create();
+        
         _sumKernel = stampShader.FindKernel("CSMain");
         
-        rt = RTHandles.Alloc(width, width, colorFormat: GraphicsFormat.R16G16B16A16_UNorm, dimension: TextureDimension.Tex2D, depthBufferBits: DepthBits.None, enableRandomWrite: true);
+        // rt = RTHandles.Alloc(width, width, colorFormat: GraphicsFormat.R16G16B16A16_UNorm, dimension: TextureDimension.Tex2D, depthBufferBits: DepthBits.None, enableRandomWrite: true);
         // rt2 = RTHandles.Alloc(width, width, colorFormat: GraphicsFormat.R16G16B16A16_UNorm, dimension: TextureDimension.Tex2D, depthBufferBits: DepthBits.None, enableRandomWrite: true);
-        pass = new ExternalPass(rt, mat);
+        // pass = new ExternalPass(rt, mat);
         // RenderPipelineManager.beginCameraRendering += OnBeginCamera;
         
-        waves = new List<WaveStamp>(FindObjectsByType<WaveStamp>());
+        waveStamps = new List<WaveStamp>(FindObjectsByType<WaveStamp>());
         
-        stampShader.SetInt("_NumStamps", stampTextures.depth);
-        stampShader.SetInt("_NumWaves", waves.Count);
+        stampShader.SetInt("_NumGerstnerWaves", gerstnerWaves.Count);
+        stampShader.SetInt("_NumStampTextures", stampTextures.depth);
+        stampShader.SetInt("_NumWaveStamps", waveStamps.Count);
+        stampShader.SetFloat("_Amplitude", amplitude);
         stampShader.SetTexture(_sumKernel, "_StampTextures", stampTextures);
 
-        _stampBuffer = new ComputeBuffer(waves.Count, sizeof(float) * 5 + sizeof(int));
+        _stampBuffer = new ComputeBuffer(waveStamps.Count, sizeof(float) * 5 + sizeof(int));
         stampShader.SetBuffer(_sumKernel, "_Stamps", _stampBuffer);
+
+        _waveBuffer = new ComputeBuffer(gerstnerWaves.Count, sizeof(float) * 6);
+        stampShader.SetBuffer(_sumKernel, "_Waves", _waveBuffer);
     }
     
     private void OnBeginCamera(ScriptableRenderContext ctx, Camera cam)
@@ -70,7 +83,7 @@ public class WaveStampManager : MonoBehaviour
     private void OnDestroy()
     {
         _stampBuffer.Release();
-        rt?.Release();
+        target?.Release();
         // rt2?.Release();
     }
 
@@ -78,28 +91,28 @@ public class WaveStampManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        WaveStamp.WaveStampData[] waveData = new  WaveStamp.WaveStampData[waves.Count];
-        for (int i = 0; i < waves.Count; i++)
+        WaveStamp.WaveStampData[] waveData = new  WaveStamp.WaveStampData[waveStamps.Count];
+        for (int i = 0; i < waveStamps.Count; i++)
         {
             waveData[i] = new()
             {
-                position = new Vector2(waves[i].transform.position.x, waves[i].transform.position.z), 
-                angle = waves[i].transform.eulerAngles.y,
-                index = waves[i].texIndex,
-                size = waves[i].size
+                position = new Vector2(waveStamps[i].transform.position.x, waveStamps[i].transform.position.z), 
+                angle = waveStamps[i].transform.eulerAngles.y,
+                index = waveStamps[i].texIndex,
+                size = waveStamps[i].size
             };
         }
         
         var cmd = CommandBufferPool.Get("Stamp");
         cmd.SetBufferData(_stampBuffer, waveData);
-        
-        cmd.SetComputeTextureParam(computeShader: stampShader, _sumKernel, "Result", rt);
+        cmd.SetComputeFloatParam(stampShader, "_Time", Time.time);
+
+        cmd.SetComputeTextureParam(computeShader: stampShader, _sumKernel, "Result", target);
         // cmd.SetComputeTextureParam(computeShader: slimeShader, _processKernel, "Process", rt2);
         cmd.DispatchCompute(stampShader, _sumKernel, (width + 1) / 8, (width + 1) / 8, 1);
         // cmd.CopyTexture(rt2, rt);
-
         Graphics.ExecuteCommandBuffer(cmd);
-        Shader.SetGlobalTexture("_WaveStampTexture", rt);
+        Shader.SetGlobalTexture("_WaveStampTexture", target);
 
         CommandBufferPool.Release(cmd);
     }

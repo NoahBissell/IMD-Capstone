@@ -3,7 +3,8 @@
 
 // Create a RenderTexture with enableRandomWrite flag and set it
 // with cs.SetTexture
-
+#define TAU 6.28318530717958647692528676655900576
+#define PI 3.14159265
 struct WaveStampData
 {
     float2 position;
@@ -12,11 +13,22 @@ struct WaveStampData
     int index;
 };
 
+struct GerstnerWaveData
+{
+    float waveLength;
+    float waveHeight;
+    float peakSharpness;
+    float3 waveDirection;
+};
+
 float3 _CameraPosition;
 float _PlaneSize;
 
-int _NumWaves;
-int _NumStamps;
+float _Time;
+
+int _NumGerstnerWaves;
+int _NumWaveStamps;
+int _NumStampTextures;
 RWTexture2D<float4> Result;
 
 StructuredBuffer<WaveStampData> _Stamps;
@@ -24,6 +36,37 @@ StructuredBuffer<WaveStampData> _Stamps;
 Texture2DArray<float4> _StampTextures; 
 SamplerState sampler_StampTextures;
 
+StructuredBuffer<GerstnerWaveData> _Waves;
+
+float3 _Amplitude;
+
+float3 GerstnerWave (
+            GerstnerWaveData wave, float3 p, inout float3 tangent, inout float3 binormal
+        ) {
+    float steepness = wave.peakSharpness;
+    float wavelength = wave.waveLength;
+    float k = 2 * PI / wavelength;
+    float c = sqrt(9.8 / k);
+    float2 d = normalize(wave.waveDirection.xz);
+    float f = k * (dot(d, p.xz) - c * _Time);
+    float a = steepness / k;
+
+    tangent += float3(
+        -d.x * d.x * (steepness * sin(f)),
+        d.x * (steepness * cos(f)),
+        -d.x * d.y * (steepness * sin(f))
+    );
+    binormal += float3(
+        -d.x * d.y * (steepness * sin(f)),
+        d.y * (steepness * cos(f)),
+        -d.y * d.y * (steepness * sin(f))
+    );
+    return float3(
+        d.x * (a * cos(f)),
+        a * sin(f),
+        d.y * (a * cos(f))
+    );
+}
 
 [numthreads(8,8,1)]
 void CSMain (uint3 id : SV_DispatchThreadID)
@@ -34,20 +77,42 @@ void CSMain (uint3 id : SV_DispatchThreadID)
     if (id.x > 1024 || id.y > 1024) return;
     float2 camOffset = _PlaneSize * id.xy - _PlaneSize * 0.5f;
     float3 position = _CameraPosition + float3(camOffset.x, 0, camOffset.y);
-    float2 uvPos = id.xy / 1024;
-    for (int i = 0; i < _NumWaves; i++)
+    float2 uvPos = id.xy / 1024 * 0.5 + 1;
+    // for (int i = 0; i < _NumWaveStamps; i++)
+    // {
+    //     WaveStampData stamp = _Stamps[i];
+    //     float cosine = cos(stamp.angle);
+    //     float sine = sin(stamp.angle);
+    //     float2 offset = stamp.position - float2(position.x, position.z);
+    //     float2x2 rs = float2x2(cosine / stamp.size.x, sine, -sine, cosine / stamp.size.y);
+    //     float2 uv = mul(rs, offset);
+    //     if (uv.x < 0 || uv.y < 0 || uv.x > 1 || uv.y > 1) continue;
+    //     
+    //     Result[id.xy] += _StampTextures.SampleLevel(sampler_StampTextures, float3(uv, stamp.index), 0);
+    // }
+    
+    for (int i = 0; i < _NumGerstnerWaves; i++)
     {
-        WaveStampData stamp = _Stamps[i];
-        float cosine = cos(stamp.angle);
-        float sine = sin(stamp.angle);
-        float2 offset = stamp.position - float2(position.x, position.z);
-        float2x2 rs = float2x2(cosine / stamp.size.x, sine, -sine, cosine / stamp.size.y);
-        float2 uv = mul(rs, offset);
-        if (uv.x < 0 || uv.y < 0 || uv.x > 1 || uv.y > 1) break;
+        GerstnerWaveData wave = _Waves[i];
         
-        Result[id.xy] += _StampTextures.SampleLevel(sampler_StampTextures, float3(uv, stamp.index), 0);
+        // float speed = TAU / wave.waveLength;
+        // float sample = dot(position, wave.waveDirection * speed) - sqrt(speed * 9.8) * _Time;
+        // float3 offset = cos(sample) * float3(0, wave.waveHeight, 0);
+        // float3 sharpness = wave.peakSharpness / (speed * wave.waveHeight) * wave.waveHeight * sin(sample) * wave.waveDirection;
+        //
+        // float3 normal = sin(sample);
+        
+        // Result[id.xy] += float4((offset - sharpness) / _Amplitude, 1);
+        
+        float3 tangent = float3(1, 0, 0);
+        float3 binormal = float3(0, 0, 1);
+        float3 p = position;
+        float3 offset = GerstnerWave(wave, p, tangent, binormal);
+        
+        Result[id.xy] += float4(offset / _Amplitude, 1);
     }
-    Result[id.xy] = uvPos.xxyy;
+    
+    // Result[id.xy] = float4(id.x & id.y, (id.x & 15)/15.0, (id.y & 15)/15.0, 0.0);
     // float2 uv = id.xy / float2(width, height);
     // float4 sampledColor = _TexArray.SampleLevel(sampler_TexArray, float3(uv, sliceIndex), 0);
     // Result[id.xy] = _Stamps.SampleLevel(sampler_StampTextures, float3())

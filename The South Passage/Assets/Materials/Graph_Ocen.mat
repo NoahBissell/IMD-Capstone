@@ -56,7 +56,7 @@ Material:
     m_Floats:
     - _Amplitude: 100
     - _PeakSharpness: 0.29
-    - _PlaneSize: 100
+    - _PlaneSize: 1000
     - _QueueControl: 0
     - _QueueOffset: 0
     - _WaveHeight: 4.79
