@@ -36,6 +36,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: aacba8c06b705478a8e643bc882976f2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SampleWaveStamps_ddc3289fd2284c85ae6b76f26b05fe11_WaveStampNormal_506089627_Texture2D:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _WaveStampTexture:
         m_Texture: {fileID: 10300, guid: 0000000000000000f000000000000000, type: 0}
         m_Scale: {x: 1, y: 1}
@@ -54,19 +58,22 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Amplitude: 100
+    - _Amplitude: 277.15735
     - _PeakSharpness: 0.29
-    - _PlaneSize: 1000
+    - _PlaneSize: 2000
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _ScatteringThreshold: 0.04
     - _WaveHeight: 4.79
     - _WaveLength: 64.03
     m_Colors:
+    - _CameraPosition: {r: 6.2855325, g: -2.2301104, b: 0.24146654, a: 0}
     - _NormalSpeed0: {r: 0, g: 0.1, b: 0, a: 0}
     - _NormalSpeed1: {r: 0.1, g: -0.1, b: 0, a: 0}
     - _NormalSpeed2: {r: 0, g: 0.02, b: 0, a: 0}
     - _NormalStrength: {r: 0.03, g: 0.06, b: 0, a: 0}
     - _NormalTiling: {r: 0.08, g: 0.08, b: 0.01, a: 0}
+    - _ScatteringColor: {r: 0, g: 1.8768454, b: 4.1219983, a: 1}
     - _WaveDirection: {r: 1, g: 0, b: 0.5, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

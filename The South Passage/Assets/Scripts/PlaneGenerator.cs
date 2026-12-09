@@ -26,13 +26,11 @@ public class PlaneGenerator : MonoBehaviour
 
     void Initialize()
     {
-        if (mesh == null)
-        {
-            mesh = new Mesh();
-            mesh.name = "Procedural Mesh";
-            GetComponent<MeshFilter>().sharedMesh = mesh;
-            mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
-        }
+        
+        mesh = new Mesh();
+        mesh.name = "Procedural Mesh";
+        GetComponent<MeshFilter>().sharedMesh = mesh;
+        
     }
 
     public void GenerateMesh()
@@ -41,7 +39,9 @@ public class PlaneGenerator : MonoBehaviour
         //     Initialize();
 
         mesh.Clear();
+        mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
 
+        
         // Generate vertices, triangles, normals, UVs...
         Vector3[] vertices = new Vector3[resolution * resolution];
         int[] triangles = new int[(resolution - 1) * (resolution - 1) * 6];
