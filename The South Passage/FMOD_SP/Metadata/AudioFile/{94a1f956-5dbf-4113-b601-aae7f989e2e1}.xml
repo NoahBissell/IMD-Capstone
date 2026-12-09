@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{94a1f956-5dbf-4113-b601-aae7f989e2e1}">
+		<property name="assetPath">
+			<value>on_the_move.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>59.434104308390026</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{f3e9490d-b373-4be1-b1c8-f04ca960a02a}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -36,6 +36,8 @@ public class WaveStampManager : MonoBehaviour
     public int stampWidth;
 
     public float planeSize;
+
+    public float foamThreshold;
     
     public int width;
     // public float amplitude;
@@ -58,6 +60,8 @@ public class WaveStampManager : MonoBehaviour
     public RenderTexture target;
 
     public RenderTexture normal;
+
+    public RenderTexture foam;
 
     public int numStampsMaxWaveHeight;
 
@@ -114,6 +118,7 @@ public class WaveStampManager : MonoBehaviour
         stampShader.SetFloat("_Amplitude", maxAmp);
         stampShader.SetTexture(_sumKernel, "_StampTextures", stampTextures);
         stampShader.SetTexture(_sumKernel, "_StampNormals", stampNormals);
+        stampShader.SetFloat("_FoamThreshold", foamThreshold);
 
         if(_waveBuffer != null && _waveBuffer.IsValid())
             _waveBuffer?.SetData(gerstnerWaves);
@@ -248,6 +253,8 @@ public class WaveStampManager : MonoBehaviour
             normal.Create();
         if(!target.IsCreated())
             target.Create();
+        if (!foam.IsCreated())
+            foam.Create();
         
         SetParameters();
     }    
@@ -262,16 +269,16 @@ public class WaveStampManager : MonoBehaviour
         _stampBuffer?.Release();
         target?.Release();
         _waveBuffer?.Release();
-        
+        foam?.Release();
         normal?.Release();
     }
 
-    private void OnDestroy()
-    {
-        _stampBuffer.Release();
-        target?.Release();
-        // rt2?.Release();
-    }
+    // private void OnDestroy()
+    // {
+    //     _stampBuffer.Release();
+    //     target?.Release();
+    //     // rt2?.Release();
+    // }
 
 
     // Update is called once per frame
@@ -303,12 +310,14 @@ public class WaveStampManager : MonoBehaviour
         cmd.SetComputeVectorParam(stampShader, "_CameraPosition", Camera.main.transform.position);
         cmd.SetComputeTextureParam(computeShader: stampShader, _sumKernel, "Result", target);
         cmd.SetComputeTextureParam(computeShader: stampShader, _sumKernel, "Normal", normal);
+        cmd.SetComputeTextureParam(computeShader: stampShader, _sumKernel, "Foam", foam);
         // cmd.SetComputeTextureParam(computeShader: slimeShader, _processKernel, "Process", rt2);
         cmd.DispatchCompute(stampShader, _sumKernel, (width + 1) / 8, (width + 1) / 8, 1);
         // cmd.CopyTexture(rt2, rt);
         Graphics.ExecuteCommandBuffer(cmd);
         Shader.SetGlobalTexture("_WaveStampTexture", target);
         Shader.SetGlobalTexture("_WaveStampNormal", normal);
+        Shader.SetGlobalTexture("_WaveStampFoam", foam);
 
         CommandBufferPool.Release(cmd);
     }

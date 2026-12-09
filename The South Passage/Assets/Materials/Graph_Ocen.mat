@@ -24,6 +24,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _FoamTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_090c4499d03a4bdc8680ad57f70c1d95_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: aacba8c06b705478a8e643bc882976f2, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -34,6 +38,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_f59a77057577466dad2ee0234cb5b397_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: aacba8c06b705478a8e643bc882976f2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleWaveStamps_ddc3289fd2284c85ae6b76f26b05fe11_WaveStampFoam_479103399_Texture2D:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleWaveStamps_ddc3289fd2284c85ae6b76f26b05fe11_WaveStampNormal_506089627_Texture2D:
@@ -58,9 +66,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Amplitude: 315.3854
-    - _FresnelStrength: 0.93
-    - _MaxDepth: 19.26
+    - _Amplitude: 245.21101
+    - _FresnelStrength: 0.88
+    - _MaxDepth: 29.3
     - _PeakSharpness: 0.29
     - _PlaneSize: 2000
     - _QueueControl: 0
@@ -71,7 +79,7 @@ Material:
     - _WaveHeight: 4.79
     - _WaveLength: 64.03
     m_Colors:
-    - _CameraPosition: {r: -48.19269, g: 13.999177, b: -6.103087, a: 0}
+    - _CameraPosition: {r: -48.19269, g: 20.103994, b: -6.103087, a: 0}
     - _NormalSpeed0: {r: 0, g: 0.1, b: 0, a: 0}
     - _NormalSpeed1: {r: 0.1, g: -0.1, b: 0, a: 0}
     - _NormalSpeed2: {r: 0, g: 0.02, b: 0, a: 0}

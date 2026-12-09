@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{274ad89e-236c-497c-98b2-566f290ca5de}">
+		<property name="assetPath">
+			<value>broken_down.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>49.037551020408166</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{f3e9490d-b373-4be1-b1c8-f04ca960a02a}</destination>
+		</relationship>
+	</object>
+</objects>

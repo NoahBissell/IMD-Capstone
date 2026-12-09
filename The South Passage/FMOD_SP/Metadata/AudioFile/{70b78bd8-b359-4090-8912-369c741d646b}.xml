@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{c161525d-39e3-4cce-b30b-44de72524996}">
+	<object class="AudioFile" id="{70b78bd8-b359-4090-8912-369c741d646b}">
 		<property name="assetPath">
-			<value>154794__felixblume__a-flag-flapping-in-the-wind-at-the-small-village-of-assem-souk-in-the-high-atlas-morocco.wav</value>
+			<value>old_memory.wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>
 		</property>
 		<property name="frequencyInKHz">
-			<value>48</value>
+			<value>44.0999985</value>
 		</property>
 		<property name="channelCount">
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>60.481229166666665</value>
+			<value>63.898321995464855</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{f3e9490d-b373-4be1-b1c8-f04ca960a02a}</destination>

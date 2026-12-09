@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{dc45f6e6-6209-4e1b-b481-4f2338dbdfd3}">
+	<object class="AudioFile" id="{5c668508-d419-422d-bb54-41460c4776c0}">
 		<property name="assetPath">
-			<value>437204__straget__waves-at-shetland-islands-2.wav</value>
+			<value>154794__felixblume__a-flag-flapping-in-the-wind-at-the-small-village-of-assem-souk-in-the-high-atlas-morocco.wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>
 		</property>
 		<property name="frequencyInKHz">
-			<value>44.0999985</value>
+			<value>48</value>
 		</property>
 		<property name="channelCount">
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>125.9297052154195</value>
+			<value>60.481229166666665</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{f3e9490d-b373-4be1-b1c8-f04ca960a02a}</destination>

@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 61b9cc013faf84bb999abd411adf53da, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: f7790a1fab5bf4d18a997e85032adaba, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -345,7 +345,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveStamp
   texIndex: 0
   size: {x: 1552, y: 994.5}
-  height: 102.17572
+  height: 103.401764
 --- !u!4 &338558986
 Transform:
   m_ObjectHideFlags: 0
@@ -355,7 +355,7 @@ Transform:
   m_GameObject: {fileID: 338558984}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -381.01294, y: 0, z: 381.01294}
+  m_LocalPosition: {x: -378.13074, y: 0, z: 378.13074}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -431,7 +431,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveStamp
   texIndex: 0
   size: {x: 610.9, y: 1363.2}
-  height: 27.498358
+  height: 6.586717
 --- !u!4 &393945065
 Transform:
   m_ObjectHideFlags: 0
@@ -441,7 +441,7 @@ Transform:
   m_GameObject: {fileID: 393945060}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -251.50476, y: 0, z: 18.149826}
+  m_LocalPosition: {x: -282.77332, y: 0, z: 20.406319}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -674,7 +674,7 @@ Transform:
   m_GameObject: {fileID: 621078407}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -683.35455}
+  m_LocalPosition: {x: 0, y: 0, z: -43.63037}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -694,7 +694,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveStamp
   texIndex: 0
   size: {x: 802, y: 500}
-  height: 6.990271
+  height: 67.13254
 --- !u!1 &710382677
 GameObject:
   m_ObjectHideFlags: 0
@@ -960,37 +960,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveStampManager
   stampWidth: 512
   planeSize: 2000
+  foamThreshold: -0.05
   width: 1024
   gerstnerWaves:
-  - waveLength: 67.5
+  - waveLength: 61.8
     waveHeight: 0.76
     peakSharpness: 0.09
     direction: {x: -0.5, y: 0, z: -0.5}
-  - waveLength: 27.6
+  - waveLength: 23
     waveHeight: 6.99
     peakSharpness: 0.09
     direction: {x: 0.63, y: 0, z: 1}
   - waveLength: 73.3
     waveHeight: 8.68
-    peakSharpness: 0.3
+    peakSharpness: 0.26
     direction: {x: 0.23, y: 0, z: 1}
   - waveLength: 753
     waveHeight: 8
     peakSharpness: 0.03
     direction: {x: -1, y: 0, z: -0.5}
+  - waveLength: 15.7
+    waveHeight: 13.5
+    peakSharpness: 0
+    direction: {x: 0, y: 0, z: 2}
+  - waveLength: 588.1
+    waveHeight: 18.34
+    peakSharpness: 0.21
+    direction: {x: -1, y: 0, z: -0.5}
   waveStamps:
-  - {fileID: 1852568307}
-  - {fileID: 393945061}
   - {fileID: 338558985}
   - {fileID: 621078410}
+  - {fileID: 1852568307}
+  - {fileID: 393945061}
   stampTextures: {fileID: 18700000, guid: 03b3933c3d45b114fa7d37e29bc69156, type: 3}
   stampNormals: {fileID: 18700000, guid: 754bfb7a6b494254cb0b67e4c68356f0, type: 3}
   stampShader: {fileID: 7200000, guid: 3cccad92a25b84d219056221aadecb0c, type: 3}
   mat: {fileID: 2100000, guid: 4f3233f4bdba54351ad96d367ca507d5, type: 2}
   target: {fileID: 8400000, guid: 0ba904282b7444755835e7ab8cb30753, type: 2}
   normal: {fileID: 8400000, guid: 324b092e6e9904352981490cc51440e8, type: 2}
+  foam: {fileID: 8400000, guid: 5c8ddabb0eb23464eb6884e142805c6c, type: 2}
   numStampsMaxWaveHeight: 2
-  maxAmp: 315.3854
+  maxAmp: 245.21101
 --- !u!33 &1011829061
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -998,7 +1008,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1011829058}
-  m_Mesh: {fileID: 1607870114}
+  m_Mesh: {fileID: 1569234425}
 --- !u!23 &1011829062
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1350,7 +1360,7 @@ Transform:
   - {fileID: 393945065}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!43 &1607870114
+--- !u!43 &1569234425
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1751,7 +1761,7 @@ Transform:
   m_GameObject: {fileID: 1630515940}
   serializedVersion: 2
   m_LocalRotation: {x: 0.16115253, y: 0.62777066, z: -0.13498352, w: 0.74947536}
-  m_LocalPosition: {x: -48.19269, y: 2.2054758, z: -6.103087}
+  m_LocalPosition: {x: -48.19269, y: 20.3256, z: -6.103087}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1881,7 +1891,7 @@ Transform:
   m_GameObject: {fileID: 1656295644}
   serializedVersion: 2
   m_LocalRotation: {x: 0.16115251, y: 0.62777066, z: -0.13498352, w: 0.74947536}
-  m_LocalPosition: {x: -48.19269, y: 2.2054758, z: -6.103087}
+  m_LocalPosition: {x: -48.19269, y: 20.3256, z: -6.103087}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2044,7 +2054,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8587813d6e1ce4c9caa5c252367e00dd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.63068026
+      value: 17.489443
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8587813d6e1ce4c9caa5c252367e00dd, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2235,7 +2245,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimpleMove
   waveStampManager: {fileID: 1011829060}
   rb: {fileID: 1841576626}
-  speed: 1000
+  speed: 10000
   turnSpeed: 200
 --- !u!54 &1841576626
 Rigidbody:
@@ -2293,60 +2303,60 @@ MonoBehaviour:
   buoys:
   - transform: {fileID: 240477933}
     weight: 0.125
-    waterVelocity: {x: 1.0397646, y: 3.8649406, z: 2.7010958}
-    displacement: {x: -4.4459715, y: 0.42793605, z: -5.193064}
-    accel: {x: -1.8554189, y: -12.45581, z: -4.1576395}
-    force: {x: 0.9601674, y: 10.107067, z: 2.4943185}
-    submergence: 0.92344654
+    waterVelocity: {x: -6.3212523, y: 6.6413994, z: -3.2729487}
+    displacement: {x: 13.432207, y: 16.742283, z: 8.783138}
+    accel: {x: 7.1671734, y: -27.99799, z: 3.751419}
+    force: {x: -1.2714318, y: 2.7598672, z: -0.658308}
+    submergence: 0.201136
   - transform: {fileID: 880752707}
     weight: 0.125
-    waterVelocity: {x: 1.0037123, y: 3.8221605, z: 2.4681976}
-    displacement: {x: -4.3827124, y: 0.18172425, z: -5.164552}
-    accel: {x: -1.908353, y: -12.066351, z: -3.629631}
-    force: {x: 0.8280245, y: 8.993864, z: 2.0361695}
-    submergence: 0.8249618
+    waterVelocity: {x: -6.3587155, y: 6.8391156, z: -3.191619}
+    displacement: {x: 13.2710085, y: 16.97872, z: 8.799093}
+    accel: {x: 6.9558144, y: -23.957733, z: 3.450583}
+    force: {x: -1.8803412, y: 4.1160316, z: -0.94379646}
+    submergence: 0.29571074
   - transform: {fileID: 850499188}
     weight: 0.125
-    waterVelocity: {x: 0.66652566, y: 3.175871, z: 0.5601509}
-    displacement: {x: -4.2503176, y: -1.2195277, z: -5.2795734}
-    accel: {x: -1.293819, y: -8.584835, z: 1.673028}
-    force: {x: 0.17627013, y: 2.712278, z: 0.14813815}
-    submergence: 0.26446104
+    waterVelocity: {x: -6.2564864, y: 6.2608304, z: -2.6313753}
+    displacement: {x: 13.396732, y: 17.686527, z: 9.200869}
+    accel: {x: 6.5716434, y: 17.32936, z: 2.0836797}
+    force: {x: -3.621467, y: 7.722122, z: -1.5231295}
+    submergence: 0.57883376
   - transform: {fileID: 445573149}
     weight: 0.125
-    waterVelocity: {x: 0.86373997, y: 3.69681, z: 1.8418249}
-    displacement: {x: -4.4002376, y: -0.17405698, z: -5.2970195}
-    accel: {x: -1.5329468, y: -11.1635275, z: -1.7620233}
-    force: {x: 0.58963174, y: 7.356781, z: 1.257321}
-    submergence: 0.6826493
+    waterVelocity: {x: -6.290269, y: 7.13948, z: -3.057343}
+    displacement: {x: 13.414248, y: 17.066479, z: 8.940951}
+    accel: {x: 6.939301, y: -23.561577, z: 3.2268171}
+    force: {x: -2.080912, y: 4.704008, z: -1.0114133}
+    submergence: 0.33081436
   - transform: {fileID: 1322271662}
     weight: 0.125
-    waterVelocity: {x: 0.75216013, y: 3.474778, z: 1.1889268}
-    displacement: {x: -4.338422, y: -0.68156487, z: -5.31999}
-    accel: {x: -1.3715781, y: -9.959307, z: 0.0060391948}
-    force: {x: 0.36077082, y: 5.0625577, z: 0.57026434}
-    submergence: 0.47964615
+    waterVelocity: {x: -6.2716374, y: 7.030483, z: -2.8617315}
+    displacement: {x: 13.4043865, y: 17.393497, z: 9.071719}
+    accel: {x: 6.7385106, y: -3.6824152, z: 2.6930938}
+    force: {x: -2.895126, y: 6.513707, z: -1.3210384}
+    submergence: 0.46162188
   - transform: {fileID: 710382678}
     weight: 0.125
-    waterVelocity: {x: 0.68979335, y: 3.1020143, z: 0.46176258}
-    displacement: {x: -4.1597066, y: -1.3954543, z: -5.1829214}
-    accel: {x: -1.5117841, y: -8.298008, z: 1.7898173}
-    force: {x: 0.1338823, y: 1.9762306, z: 0.089623705}
-    submergence: 0.19409037
+    waterVelocity: {x: -6.324905, y: 5.902359, z: -2.5709598}
+    displacement: {x: 13.249389, y: 17.893452, z: 9.218383}
+    accel: {x: 6.5299845, y: -21.909464, z: 1.8274082}
+    force: {x: -4.1845813, y: 8.589174, z: -1.7009568}
+    submergence: 0.66160357
   - transform: {fileID: 257666435}
     weight: 0.125
-    waterVelocity: {x: 0.85251594, y: 3.629352, z: 1.6614132}
-    displacement: {x: -4.324131, y: -0.39835566, z: -5.2391033}
-    accel: {x: -1.6591164, y: -10.786676, z: -1.4036418}
-    force: {x: 0.5054823, y: 6.3498936, z: 0.9851018}
-    submergence: 0.59292984
+    waterVelocity: {x: -6.3405824, y: 6.981264, z: -2.9853284}
+    displacement: {x: 13.2615385, y: 17.333569, z: 8.963886}
+    accel: {x: 6.9471188, y: -11.483969, z: 2.956992}
+    force: {x: -2.7749588, y: 6.1539164, z: -1.3065305}
+    submergence: 0.43765032
   - transform: {fileID: 1239586752}
     weight: 0.125
-    waterVelocity: {x: 0.75907224, y: 3.39943, z: 1.0499794}
-    displacement: {x: -4.2540607, y: -0.883811, z: -5.241334}
-    accel: {x: -1.5463407, y: -9.615474, z: 0.24100448}
-    force: {x: 0.3026784, y: 4.178648, z: 0.41867703}
-    submergence: 0.39874768
+    waterVelocity: {x: -6.331024, y: 6.773239, z: -2.7960653}
+    displacement: {x: 13.255917, y: 17.65385, z: 9.095417}
+    accel: {x: 6.76619, y: 43.999584, z: 2.4731252}
+    force: {x: -3.5818613, y: 7.8376513, z: -1.5819112}
+    submergence: 0.5657631
   submergenceRange: 1.25
 --- !u!1 &1852568306
 GameObject:
@@ -2379,7 +2389,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveStamp
   texIndex: 0
   size: {x: 2047.4, y: 591}
-  height: -1.1786493
+  height: 7.4446673
 --- !u!4 &1852568308
 Transform:
   m_ObjectHideFlags: 0
@@ -2389,7 +2399,7 @@ Transform:
   m_GameObject: {fileID: 1852568306}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 898.51196, y: 0, z: -64.841064}
+  m_LocalPosition: {x: 874.56335, y: 0, z: -63.112793}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -28,13 +28,17 @@ float3 _CameraPosition;
 float _PlaneSize;
 float _NormalScale;
 
+
 float _Time;
+float _FoamThreshold;
 
 int _NumGerstnerWaves;
 int _NumWaveStamps;
 int _NumStampTextures;
+
 RWTexture2D<float4> Result;
 RWTexture2D<float4> Normal;
+RWTexture2D<float4> Foam;
 
 StructuredBuffer<WaveStampData> _Stamps;
 
@@ -51,7 +55,7 @@ StructuredBuffer<GerstnerWaveData> _Waves;
 float _Amplitude;
 
 float3 GerstnerWave (
-            GerstnerWaveData wave, float3 p, inout float3 tangent, inout float3 binormal
+            GerstnerWaveData wave, float3 p, inout float3 tangent, inout float3 binormal, inout float2x2 jacobian
         ) {
     float steepness = wave.peakSharpness;
     float wavelength = wave.waveLength;
@@ -71,6 +75,12 @@ float3 GerstnerWave (
         d.y * (steepness * cos(f)),
         -d.y * d.y * (steepness * sin(f))
     );
+    // jacobian += float2x2(
+    //     -d.x * (a * sin(f)),
+    //     -d.y * (a * sin(f)),
+    //     -d.x * (a * sin(f)),
+    //     -d.y * (a * sin(f))
+    // );
     return float3(
         d.x * (a * cos(f)),
         a * sin(f),
@@ -155,16 +165,56 @@ void CSMain (uint3 id : SV_DispatchThreadID)
     
     // binormal = binormal == 0 ? float3(1, 0, 0) : binormal;
     // tangent = tangent == 0 ? float3(0, 0, 1) : tangent;
-    
+    float2x2 jacobian = 0;
     for (int i = 0; i < _NumGerstnerWaves; i++)
     {
         GerstnerWaveData wave = _Waves[i];
         
-        float3 waveOffset = GerstnerWave(wave, p, tangent, binormal);
+        float3 waveOffset = GerstnerWave(wave, p, tangent, binormal, jacobian);
         offset += waveOffset;
         p += waveOffset;
     }
+    
+    jacobian = float2x2(
+        tangent.x, binormal.x,
+        tangent.z, binormal.z);
+    
     Result[id.xy] = float4((offset / _Amplitude) * 0.5f + 0.5f, 1);
     Normal[id.xy] = float4(normalize(cross(binormal, tangent)) * 0.5f + 0.5f, 1);
-    
+    Foam[id.xy] = saturate(1 - determinant(jacobian) - _FoamThreshold);
 }
+
+// [numthreads(8,8,1)]
+// void FadeSlime (uint3 id : SV_DispatchThreadID)
+// {
+//     // TODO: insert actual code here!
+//     if (id.x < 0 || id.x >= 1024 || id.y < 0 || id.y >= 1024) {return;}
+//     
+//     uint pixelIndex = id.y * 1024 + id.x;
+//     float4 originalValue = Result[id.xy];
+//     float4 sum = 0;
+//     for (int i = -1; i <= 1; i++)
+//     {
+//         for (int j = -1; j <= 1; j++)
+//         {
+//             int sampleX = id.x + i;
+//             int sampleY = id.y + j;
+//
+//             if (sampleX >= 0 && sampleX < 1024 && sampleY >= 0 && sampleY < 1024)
+//             {
+//                 sum += Result[int2(sampleX, sampleY)];
+//             }
+//         }
+//     }
+//
+//     float4 blurResult = sum / 9;
+//
+//     float4 diffusedValue = lerp(originalValue, blurResult, diffuseSpeed * deltaTime);
+//     
+//     float4 evaporatedValue = max(0, diffusedValue * exp(-evaporateSpeed * deltaTime));
+//     // uint pseudoRandom = hash(pixelIndex + 100 * deltaTime);
+//     Process[id.xy] = evaporatedValue;
+//     // Process[id.xy] = scaleHashTo01(hash(pixelIndex));
+//     //Process[id.xy] = Result[id.xy];
+//     //Result[id.xy] = 1;
+// }
