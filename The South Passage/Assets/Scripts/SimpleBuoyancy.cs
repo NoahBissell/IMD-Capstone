@@ -102,8 +102,8 @@ public class BouyTest : MonoBehaviour
         Vector3 vel = (disp - buoy.displacement) / Time.fixedDeltaTime;
         //print(vel);
         buoy.waterVelocity = Vector3.SmoothDamp(buoy.waterVelocity, vel, ref buoy.accel, velSmoothTime);
-        Vector3 horizontalDeltaV = new Vector3(buoy.waterVelocity.x - rb.linearVelocity.x, 0, buoy.waterVelocity.z - rb.linearVelocity.z);
-        // Vector3 horizontalDeltaV = buoy.waterVelocity - rb.linearVelocity;
+        //Vector3 horizontalDeltaV = new Vector3(buoy.waterVelocity.x - rb.linearVelocity.x, 0, buoy.waterVelocity.z - rb.linearVelocity.z);
+        Vector3 horizontalDeltaV = buoy.waterVelocity - rb.linearVelocity;
         //rb.linearVelocity = waterVelocity;
         buoy.displacement = disp; //Vector3.SmoothDamp(displacement, disp, ref accel, velSmoothTime);
         buoy.force = horizontalDeltaV * waterForceStrength * submergence / Time.fixedDeltaTime + bouyancyForce * buoy.weight * Time.fixedDeltaTime;
