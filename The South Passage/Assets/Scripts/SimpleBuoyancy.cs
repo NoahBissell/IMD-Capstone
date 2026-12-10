@@ -29,6 +29,10 @@ public class BouyTest : MonoBehaviour
     // private Vector3 displacement;
     private Vector3 startPos;
 
+    public Vector3 aeroDirection;
+
+    public float gravity;
+
     [SerializeField, Child(filter: typeof(BuoyRefFilter))] public Transform[] buoyTransforms;
     public Buoy[] buoys;
     
@@ -69,7 +73,7 @@ public class BouyTest : MonoBehaviour
             
             foreach (var buoy in buoys)
             {
-                Vector3 force = GetBuoyForce(buoy);
+                Vector3 force = GetBuoyForce(buoy, Time.fixedDeltaTime);
             }
         }
 #endif
@@ -80,15 +84,15 @@ public class BouyTest : MonoBehaviour
     {
         foreach (var buoy in buoys)
         {
-            Vector3 force = GetBuoyForce(buoy);
+            Vector3 force = GetBuoyForce(buoy, Time.fixedDeltaTime);
             
             rb.AddForceAtPosition(force, buoy.transform.position);
         }
         
-        
+        rb.AddForce(Vector3.down * gravity, ForceMode.Acceleration);
     }
 
-    private Vector3 GetBuoyForce(Buoy buoy)
+    private Vector3 GetBuoyForce(Buoy buoy, float deltaTime)
     {
         Transform trans = buoy.transform;
         Vector3 disp = ocean.SampleWater(trans.position);
@@ -97,20 +101,30 @@ public class BouyTest : MonoBehaviour
         float t = Mathf.InverseLerp(-submergenceRange, submergenceRange, verticalDisplacement);
         float submergence = 1 - t;
         Vector3 bouyancyForce = bouyancy * submergence * Vector3.up;
+
         
         // print(submergence);
-        Vector3 vel = (disp - buoy.displacement) / Time.fixedDeltaTime;
+        Vector3 vel = (disp - buoy.displacement) / deltaTime;
         //print(vel);
         buoy.waterVelocity = Vector3.SmoothDamp(buoy.waterVelocity, vel, ref buoy.accel, velSmoothTime);
+        
         //Vector3 horizontalDeltaV = new Vector3(buoy.waterVelocity.x - rb.linearVelocity.x, 0, buoy.waterVelocity.z - rb.linearVelocity.z);
-        Vector3 horizontalDeltaV = buoy.waterVelocity - rb.linearVelocity;
+        Vector3 deltaV = buoy.waterVelocity - rb.linearVelocity;
+        
+        Vector3 deltaVDrag = Vector3.ProjectOnPlane(deltaV, transform.rotation * aeroDirection.normalized);
+        Vector3 deltaVAero = Vector3.Project(deltaV, aeroDirection.normalized);
+        
+        deltaV = deltaVDrag * aeroDirection.magnitude + deltaVAero * (1 - aeroDirection.magnitude);
+
         //rb.linearVelocity = waterVelocity;
         buoy.displacement = disp; //Vector3.SmoothDamp(displacement, disp, ref accel, velSmoothTime);
-        buoy.force = horizontalDeltaV * waterForceStrength * submergence / Time.fixedDeltaTime + bouyancyForce * buoy.weight * Time.fixedDeltaTime;
+        buoy.force = deltaV * waterForceStrength * submergence / deltaTime + bouyancyForce * buoy.weight * deltaTime;
         buoy.submergence = submergence;
         return buoy.force;
         //rb.AddForce(bouyancyForce * Mathf.Clamp01(submergence * 2));
+        
     }
+    
 
     private void OnDrawGizmos()
     {

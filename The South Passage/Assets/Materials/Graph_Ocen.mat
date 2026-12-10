@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _FoamTexture:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 900e20beb5d575c49ac143db7235069f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_090c4499d03a4bdc8680ad57f70c1d95_Texture_1_Texture2D:
@@ -66,7 +66,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Amplitude: 245.21101
+    - _Amplitude: 460.73987
+    - _DepthFade: 2
+    - _FoamScale: 24
+    - _FoamSpeed: 2.52
+    - _FoamStrength: 5.19
     - _FresnelStrength: 0.88
     - _MaxDepth: 29.3
     - _PeakSharpness: 0.29
@@ -74,19 +78,19 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _RefractionStrength: 0.55
-    - _ScatteringThreshold: 0.62
+    - _ScatteringThreshold: 0.1
     - _Smoothness: 0.95
     - _WaveHeight: 4.79
     - _WaveLength: 64.03
     m_Colors:
-    - _CameraPosition: {r: -48.19269, g: 20.103994, b: -6.103087, a: 0}
+    - _CameraPosition: {r: -48.19269, g: -21.028172, b: -6.103087, a: 0}
     - _NormalSpeed0: {r: 0, g: 0.1, b: 0, a: 0}
     - _NormalSpeed1: {r: 0.1, g: -0.1, b: 0, a: 0}
     - _NormalSpeed2: {r: 0, g: 0.02, b: 0, a: 0}
     - _NormalStrength: {r: 0.03, g: 0.06, b: 0, a: 0}
     - _NormalTiling: {r: 0.08, g: 0.08, b: 0.01, a: 0}
     - _ScatteringColor: {r: 0, g: 0.28480148, b: 1.642433, a: 1}
-    - _WaterColor: {r: 0, g: 0.47875273, b: 1, a: 1}
+    - _WaterColor: {r: 0, g: 0.18291858, b: 0.5283019, a: 1}
     - _WaveDirection: {r: 1, g: 0, b: 0.5, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
