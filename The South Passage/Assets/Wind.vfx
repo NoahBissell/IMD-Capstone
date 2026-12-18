@@ -79,7 +79,7 @@ MonoBehaviour:
     x: 482
     y: -1110
     width: 2183
-    height: 3534
+    height: 3537
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1118,7 +1118,7 @@ MonoBehaviour:
     m_Value:
       m_Type:
         m_SerializableType: UnityEngine.Gradient, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"colorKeys":[{"color":{"r":0.4905660152435303,"g":0.22519099712371826,"b":0.1318974643945694,"a":1.0},"time":0.29411765933036804},{"color":{"r":1.0,"g":0.8066852688789368,"b":0.21568626165390015,"a":1.0},"time":0.697062611579895}],"alphaKeys":[{"alpha":1.0,"time":0.0},{"alpha":1.0,"time":1.0}],"gradientMode":0}'
+      m_SerializableObject: '{"colorKeys":[{"color":{"r":0.35849058628082275,"g":0.35849058628082275,"b":0.35849058628082275,"a":1.0},"time":0.29411765933036804},{"color":{"r":0.18867921829223633,"g":0.18867921829223633,"b":0.18867921829223633,"a":1.0},"time":0.697062611579895}],"alphaKeys":[{"alpha":1.0,"time":0.0},{"alpha":1.0,"time":1.0}],"gradientMode":0}'
     m_Space: -1
   m_Property:
     name: Color

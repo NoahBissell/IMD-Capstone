@@ -38,6 +38,11 @@ public class WaveStampManager : MonoBehaviour
     public float planeSize;
 
     public float foamThreshold;
+    public float scatteringThreshold;
+    [ColorUsage(true, true)]
+    public Color scatteringColor;
+    public Color waterColor;
+    public Vector2 normalStrength;
     
     public int width;
     // public float amplitude;
@@ -110,6 +115,10 @@ public class WaveStampManager : MonoBehaviour
         
         mat.SetFloat("_Amplitude", maxAmp);
         mat.SetFloat("_PlaneSize", planeSize);
+        mat.SetVector("_NormalStrength", normalStrength);
+        mat.SetColor("_ScatteringColor", scatteringColor);
+        mat.SetColor("_WaterColor", waterColor);
+        mat.SetFloat("_ScatteringThreshold", scatteringThreshold);
                 
         stampShader.SetFloat("_PlaneSize", planeSize);
         stampShader.SetInt("_NumGerstnerWaves", gerstnerWaves.Count);

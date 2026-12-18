@@ -16,7 +16,7 @@ Material:
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 2995
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
@@ -66,31 +66,31 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Amplitude: 460.73987
-    - _DepthFade: 2
+    - _Amplitude: 249.0751
+    - _DepthFade: 0.33
     - _FoamScale: 24
     - _FoamSpeed: 2.52
     - _FoamStrength: 5.19
-    - _FresnelStrength: 0.88
-    - _MaxDepth: 29.3
+    - _FresnelStrength: 10.09
+    - _MaxDepth: 35.6
     - _PeakSharpness: 0.29
     - _PlaneSize: 2000
     - _QueueControl: 0
-    - _QueueOffset: 0
-    - _RefractionStrength: 0.55
-    - _ScatteringThreshold: 0.1
-    - _Smoothness: 0.95
+    - _QueueOffset: -5
+    - _RefractionStrength: 0.14
+    - _ScatteringThreshold: 0
+    - _Smoothness: 1
     - _WaveHeight: 4.79
     - _WaveLength: 64.03
     m_Colors:
-    - _CameraPosition: {r: -48.19269, g: -21.028172, b: -6.103087, a: 0}
+    - _CameraPosition: {r: -131.74915, g: 43.122635, b: -20.98677, a: 0}
     - _NormalSpeed0: {r: 0, g: 0.1, b: 0, a: 0}
     - _NormalSpeed1: {r: 0.1, g: -0.1, b: 0, a: 0}
     - _NormalSpeed2: {r: 0, g: 0.02, b: 0, a: 0}
-    - _NormalStrength: {r: 0.03, g: 0.06, b: 0, a: 0}
+    - _NormalStrength: {r: 0.15, g: 0.42, b: 0, a: 0}
     - _NormalTiling: {r: 0.08, g: 0.08, b: 0.01, a: 0}
-    - _ScatteringColor: {r: 0, g: 0.28480148, b: 1.642433, a: 1}
-    - _WaterColor: {r: 0, g: 0.18291858, b: 0.5283019, a: 1}
+    - _ScatteringColor: {r: 0, g: 0, b: 0, a: 0}
+    - _WaterColor: {r: 0, g: 0, b: 0, a: 0}
     - _WaveDirection: {r: 1, g: 0, b: 0.5, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
